@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>me caes mal  ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500;700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-light: #ff85a1;
+            --pink-deep: #ff4d6d;
+            --violet: #2d0a1a;
+        }
+
+        body {
+            background: var(--violet);
+            color: #fff;
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+            cursor: none; /* Usaremos un cursor personalizado */
+        }
+
+        .font-cursive { font-family: 'Dancing Script', cursive; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+
+        /* Cursor Personalizado */
+        #custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 77, 109, 0.8);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 15px var(--pink-light);
+        }
+
+        .cursor-trail {
+            position: fixed;
+            pointer-events: none;
+            font-size: 10px;
+            animation: trailFade 0.8s forwards;
+            z-index: 9998;
+        }
+
+        @keyframes trailFade {
+            to { transform: translateY(-20px) scale(2); opacity: 0; }
+        }
+
+        /* Fondo de Estrellas/Corazones */
+        #bg-elements {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Burbujas de Chat animadas */
+        .chat-bubble {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 20px 20px 20px 5px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 80%;
+            margin-bottom: 2rem;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            opacity: 0;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.8) translateY(20px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        /* Lirios mágicos */
+        .magic-lily {
+            position: fixed;
+            pointer-events: auto;
+            cursor: pointer;
+            z-index: 5;
+            animation: lilyFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes lilyFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        /* Sección de Raspar */
+        #scratch-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 2rem auto;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 4px solid var(--pink-light);
+        }
+        #scratch-canvas {
+            position: absolute;
+            top: 0; left: 0;
+            z-index: 2;
+            cursor: crosshair;
+        }
+        .scratch-hidden {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: var(--pink-deep);
+            padding: 1rem;
+        }
+
+        /* Botón No escurridizo */
+        #btn-no {
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Scroll Snapping */
+        section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            scroll-snap-align: start;
+            padding: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .scroll-container {
+            height: 100vh;
+            overflow-y: auto;
+            scroll-snap-type: y mandatory;
+        }
+
+        ::-webkit-scrollbar { width: 0px; }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "vite": "https://esm.sh/vite@^7.3.1",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.4"
+  }
+}
+</script>
+</head>
+<body>
+
+    <div id="custom-cursor"></div>
+    <div id="bg-elements"></div>
+
+    <div class="scroll-container">
+        
+        <!-- BIENVENIDA -->
+        <section class="flex-col text-center">
+            <div class="animate-bounce mb-8">
+                <span class="text-6xl">🎁</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-cursive text-pink-400 mb-6">Hola, loka...</h1>
+            <p class="text-xl opacity-60 font-light max-w-md">ya se que somos novios, pero es la primera y ultima fecha sindo nosotros dos .</p>
+            <p class="mt-12 text-pink-300 animate-pulse">Desliza hacia abajo con cuidado...</p>
+        </section>
+
+        <!-- CHAT INTERACTIVO -->
+        <section class="flex-col items-start max-w-4xl mx-auto">
+            <h2 class="text-2xl font-bold text-pink-300 mb-8 self-center">Nuestra "Mini" Historia</h2>
+            <div id="chat-flow" class="w-full space-y-6">
+                <!-- Inyectado por JS -->
+            </div>
+        </section>
+
+        <!-- RASPA Y GANA -->
+        <section class="flex-col text-center">
+            <h2 class="text-3xl font-serif italic mb-6">Tengo un secreto para ti...</h2>
+            <p class="text-sm opacity-70 mb-4">(Usa tu dedo o el mouse para limpiar la pantalla)</p>
+            <div id="scratch-container">
+                <div class="scratch-hidden">
+                    <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover rounded-lg opacity-50 absolute inset-0">
+                    <p class="relative z-10 text-xl font-bold text-white drop-shadow-lg font-cursive">"me llegas al pincho"</p>
+                </div>
+                <canvas id="scratch-canvas" width="300" height="300"></canvas>
+            </div>
+        </section>
+
+        
+        
+
+        <!-- PROPUESTA -->
+        <section id="valentine-zone" class="flex-col text-center overflow-hidden">
+            <div id="proposal-box" class="p-10 rounded-[50px] bg-white/5 border border-white/10 backdrop-blur-xl relative">
+                <div id="question-ui">
+                    <h3 class="text-4xl md:text-6xl font-cursive text-pink-400 mb-12">¿Me harias el honor de ser mi san valentin?</h3>
+                    <div class="flex flex-col md:flex-row justify-center items-center gap-8 min-h-[150px] relative">
+                        <button onclick="celebrate()" class="bg-pink-500 text-white px-12 py-4 rounded-full font-bold text-2xl hover:scale-110 hover:bg-pink-600 transition-all shadow-xl z-20">
+                            ¡SÍ, ACEPTO! ❤️
+                        </button>
+                        <button id="btn-no" onmouseover="runAway()" onclick="runAway()" class="bg-zinc-700 text-zinc-400 px-8 py-4 rounded-full font-bold text-lg">
+                            No
+                        </button>
+                    </div>
+                </div>
+
+                <div id="success-ui" class="hidden animate-in fade-in zoom-in duration-1000">
+                    <div class="text-7xl mb-6">🎉💖</div>
+                    <h3 class="text-5xl font-cursive text-pink-500 mb-6">¡SABÍA QUE DIRÍAS QUE SÍ!</h3>
+                    <div class="photo-frame p-3 bg-white inline-block shadow-2xl rotate-3">
+                        <img src="img1.jpeg" class="w-64 h-64 object-cover" alt="Nosotros">
+                    </div>
+                    <p class="text-xl mt-8 italic text-pink-200 font-cursive">siempre vas a ser mi san valentin lokota...</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // --- CURSOR PERSONALIZADO ---
+        const cursor = document.getElementById('custom-cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            if (Math.random() > 0.8) {
+                createTrail(e.clientX, e.clientY);
+            }
+        });
+
+        function createTrail(x, y) {
+            const trail = document.createElement('div');
+            trail.className = 'cursor-trail';
+            trail.innerHTML = '❤️';
+            trail.style.left = x + 'px';
+            trail.style.top = y + 'px';
+            document.body.appendChild(trail);
+            setTimeout(() => trail.remove(), 800);
+        }
+
+        // --- SISTEMA DE CHAT ---
+        const chatFlow = document.getElementById('chat-flow');
+        const messages = [
+            "¿Te acuerdas de cuando nos conocimos?",
+            "eramos emos kpopers y nos caiamos mal... 🐧😽",
+            "cada uno fue por su propio camino.",
+            "y despues de años encontrarnos otra vez supe que.",
+            "Eres mi mejor aventura. 🚀❤️"
+        ];
+
+        let msgIndex = 0;
+        function showNextMessage() {
+            if (msgIndex < messages.length) {
+                const bubble = document.createElement('div');
+                bubble.className = `chat-bubble ${msgIndex % 2 === 0 ? 'self-start' : 'self-end bg-pink-500/20'}`;
+                bubble.innerHTML = `<p class="italic text-lg">"${messages[msgIndex]}"</p>`;
+                chatFlow.appendChild(bubble);
+                msgIndex++;
+                setTimeout(showNextMessage, 1500);
+            }
+        }
+
+        // Observer para activar el chat cuando lleguen a la sección
+        const chatObserver = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+                showNextMessage();
+                chatObserver.disconnect();
+            }
+        }, { threshold: 0.5 });
+        chatObserver.observe(chatFlow);
+
+        // --- SISTEMA DE RASPAR ---
+        const canvas = document.getElementById('scratch-canvas');
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#888';
+        ctx.fillRect(0, 0, 300, 300);
+        ctx.font = '20px Montserrat';
+        ctx.fillStyle = '#fff';
+        ctx.textAlign = 'center';
+        ctx.fillText('RASPA AQUÍ', 150, 150);
+
+        let isDrawing = false;
+        function scratch(e) {
+            if (!isDrawing) return;
+            const rect = canvas.getBoundingClientRect();
+            const x = (e.clientX || e.touches[0].clientX) - rect.left;
+            const y = (e.clientY || e.touches[0].clientY) - rect.top;
+            
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.beginPath();
+            ctx.arc(x, y, 25, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        canvas.addEventListener('mousedown', () => isDrawing = true);
+        canvas.addEventListener('touchstart', () => isDrawing = true);
+        window.addEventListener('mouseup', () => isDrawing = false);
+        window.addEventListener('touchend', () => isDrawing = false);
+        canvas.addEventListener('mousemove', scratch);
+        canvas.addEventListener('touchmove', scratch);
+
+        // --- LIRIOS MÁGICOS ---
+        function spawnLily() {
+            const lily = document.createElement('div');
+            lily.className = 'magic-lily';
+            const size = Math.random() * 50 + 50;
+            lily.style.width = size + 'px';
+            lily.style.height = size + 'px';
+            lily.style.left = Math.random() * 90 + 'vw';
+            lily.style.top = Math.random() * 90 + 'vh';
+            
+            lily.innerHTML = `
+                <svg viewBox="0 0 100 100">
+                    <path d="M50 10 C65 40 95 50 50 95 C5 50 35 40 50 10" fill="#FCE4EC" fill-opacity="0.8"/>
+                    <circle cx="50" cy="50" r="8" fill="#FFF176"/>
+                </svg>
+            `;
+            
+            lily.onclick = () => {
+                lily.style.transform = 'scale(2)';
+                lily.style.opacity = '0';
+                setTimeout(() => lily.remove(), 300);
+                createExplosion(lily.offsetLeft, lily.offsetTop);
+            };
+
+            document.body.appendChild(lily);
+            setTimeout(() => lily.remove(), 8000);
+        }
+
+        function createExplosion(x, y) {
+            for(let i=0; i<10; i++) {
+                const p = document.createElement('div');
+                p.className = 'fixed pointer-events-none z-[100] text-pink-300';
+                p.innerHTML = '✨';
+                p.style.left = x + 'px';
+                p.style.top = y + 'px';
+                p.style.transition = 'all 1s ease-out';
+                document.body.appendChild(p);
+                setTimeout(() => {
+                    p.style.transform = `translate(${(Math.random()-0.5)*200}px, ${(Math.random()-0.5)*200}px) rotate(360deg)`;
+                    p.style.opacity = '0';
+                }, 10);
+                setTimeout(() => p.remove(), 1000);
+            }
+        }
+
+        setInterval(spawnLily, 3000);
+
+        // --- LÓGICA SAN VALENTÍN ---
+        function runAway() {
+            const btn = document.getElementById('btn-no');
+            const x = Math.random() * (window.innerWidth - 200);
+            const y = Math.random() * (window.innerHeight - 100);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            btn.innerHTML = ["¿Segura?", "¡Uy casi!", "Nop 😜", "Intenta otra vez"][Math.floor(Math.random()*4)];
+        }
+
+        function celebrate() {
+            document.getElementById('question-ui').style.display = 'none';
+            document.getElementById('success-ui').classList.remove('hidden');
+            
+            // Lluvia de confeti de corazones
+            for(let i=0; i<100; i++) {
+                setTimeout(() => {
+                    const h = document.createElement('div');
+                    h.className = 'fixed text-3xl pointer-events-none z-[100]';
+                    h.innerHTML = ['❤️', '💖', '✨', '🌸'][Math.floor(Math.random()*4)];
+                    h.style.left = Math.random() * 100 + 'vw';
+                    h.style.top = '-50px';
+                    h.style.transition = `all ${Math.random()*3 + 2}s linear`;
+                    document.body.appendChild(h);
+                    setTimeout(() => {
+                        h.style.top = '110vh';
+                        h.style.transform = `translateX(${(Math.random()-0.5)*200}px) rotate(${Math.random()*720}deg)`;
+                    }, 50);
+                    setTimeout(() => h.remove(), 5000);
+                }, i * 50);
+            }
+        }
+    </script>
+</body>
+</html>
